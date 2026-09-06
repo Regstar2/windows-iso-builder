@@ -41,10 +41,9 @@ Describe 'Application icon release hardening' {
             ($isPng -or $isDib) | Should -BeTrue
         }
 
-        $widths | Should -Contain 16
-        $widths | Should -Contain 32
-        $widths | Should -Contain 48
-        $widths | Should -Contain 256
+        foreach ($requiredWidth in @(16, 20, 24, 32, 40, 48, 64, 128, 256)) {
+            $widths | Should -Contain $requiredWidth
+        }
     }
 
     It 'uses the icon for the Windows executable and embeds it as a WPF resource' {
