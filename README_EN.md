@@ -6,6 +6,8 @@ A GUI and PowerShell UUP dump client for searching, downloading, and building Wi
 
 [Русский](README.md) · **English**
 
+[🌐 Project website](https://regstar2.github.io/projects/windows-iso-builder/) · [Русская версия сайта](https://regstar2.github.io/projects/windows-iso-builder/ru/)
+
 [![Version](https://img.shields.io/badge/VERSION-1.0.0-1f6feb?style=for-the-badge)](VERSION)
 [![Windows](https://img.shields.io/badge/WINDOWS-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](REQUIREMENTS.md)
 [![Architecture](https://img.shields.io/badge/ARCH-X64-7C3AED?style=for-the-badge)](REQUIREMENTS.md)
