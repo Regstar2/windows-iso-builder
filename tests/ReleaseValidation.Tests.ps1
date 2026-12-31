@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+#requires -Version 5.1
 
 Describe 'Release validation tooling' {
     BeforeAll {
@@ -70,7 +70,9 @@ Describe 'Release validation tooling' {
         $workflow | Should -Match '\$interactiveDesktop'
         $workflow | Should -Match '\$startupReady'
         $workflow | Should -Match 'backend resolved'
-        $workflow | Should -Match 'backendApplicationVersion=1\\\.0\\\.0'
+        $workflow | Should -Match '\$versionPattern = \[regex\]::Escape\(\$version\)'
+        $workflow | Should -Match 'guiVersion=\$versionPattern'
+        $workflow | Should -Match 'backendApplicationVersion=\$versionPattern'
         $workflow | Should -Match 'state=Idle'
         $workflow | Should -Match '\$interactiveDesktop -and -not \$windowReady'
         $workflow | Should -Match 'Window-handle assertion skipped because the self-hosted runner has no interactive desktop session'
