@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0-rc.1 — Regstar UI
+
+Обновлены светлая и тёмная темы WPF, заголовки, карточки и навигация. Активный раздел выделен бирюзовым, фокус клавиатуры виден на кнопках и в меню. Используется Inter с запасным Segoe UI. Логика сборки ISO не менялась. Ручная проверка GUI и сборка реального ISO не проводились.
+
+Updated light and dark WPF themes, headings, cards and navigation. The active section uses a teal background. Buttons and navigation show keyboard focus. Inter falls back to Segoe UI. ISO build logic is unchanged. Manual GUI and real ISO tests have not been performed.
+
 ## 1.0.0 — 2026-08-21
 
 ### Released

@@ -4,14 +4,15 @@
         xmlns:services="clr-namespace:WindowsISOBuilder.Gui.Services"
         xmlns:views="clr-namespace:WindowsISOBuilder.Gui.Views"
         Title="{services:Loc AppTitle}"
-        Width="1100" Height="700" MinWidth="960" MinHeight="600"
+        FontFamily="Inter, Segoe UI" FontSize="14"
+        Width="1160" Height="740" MinWidth="960" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         KeyboardNavigation.TabNavigation="Continue"
         Background="{DynamicResource WibPageBackgroundBrush}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="38"/>
+            <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="190"/>
@@ -22,7 +23,7 @@
                 Background="{DynamicResource WibSurfaceBrush}"
                 BorderBrush="{DynamicResource WibBorderBrush}"
                 BorderThickness="0,0,1,0">
-            <Grid Margin="12,16,10,12">
+            <Grid Margin="12,20,12,16">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -34,9 +35,9 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <StackPanel Grid.Row="0" Margin="7,0,4,18">
-                    <TextBlock Text="{services:Loc AppTitle}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                    <TextBlock Text="{Binding Version, Mode=OneWay}" Style="{StaticResource MutedText}" FontSize="12" Margin="0,3,0,0"/>
+                <StackPanel Grid.Row="0" Margin="8,0,4,24">
+                    <TextBlock Text="{services:Loc AppTitle}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Version, Mode=OneWay}" Foreground="{DynamicResource WibPrimaryButtonBrush}" Style="{StaticResource MutedText}" FontSize="12" Margin="0,3,0,0"/>
                 </StackPanel>
 
                 <RadioButton x:Name="BuildNav" Grid.Row="1" GroupName="MainNavigation" IsChecked="True"
@@ -73,7 +74,7 @@
                 Background="{DynamicResource WibCardBrush}"
                 BorderBrush="{DynamicResource WibBorderBrush}"
                 BorderThickness="0,1,0,0">
-            <Grid Margin="14,0">
+            <Grid Margin="16,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
