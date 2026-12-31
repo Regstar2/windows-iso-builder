@@ -2,13 +2,13 @@
 
 # Windows ISO Builder
 
-GUI и PowerShell-клиент UUP dump для поиска, загрузки и сборки Windows ISO без ручной работы с UUID, SKU и `ConvertConfig.ini`.
+Соберите ISO Windows 10 или 11 из файлов UUP. Выберите сборку, язык и редакции в приложении или используйте PowerShell.
 
 **Русский** · [English](README_EN.md)
 
 [🌐 Страница проекта](https://regstar2.github.io/projects/windows-iso-builder/ru/) · [English website](https://regstar2.github.io/projects/windows-iso-builder/)
 
-[![Version](https://img.shields.io/badge/VERSION-1.1.0--rc.1-1f6feb?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/PREVIEW-1.1.0--rc.1-247E78?style=for-the-badge)](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.1)
 [![Windows](https://img.shields.io/badge/WINDOWS-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](REQUIREMENTS.md)
 [![Architecture](https://img.shields.io/badge/ARCH-X64-7C3AED?style=for-the-badge)](REQUIREMENTS.md)
 [![License](https://img.shields.io/badge/LICENSE-MIT-f97316?style=for-the-badge)](LICENSE)
@@ -17,83 +17,40 @@ GUI и PowerShell-клиент UUP dump для поиска, загрузки и
 
 </div>
 
-## О проекте
+![Сборка Windows 11 в тёмной теме. Выбор редакций, формата образа и папки для ISO](docs/assets/screenshots/build-dark-current.jpg)
 
-Windows ISO Builder помогает собрать актуальный Windows 10/11 ISO через динамический каталог UUP dump. GUI ведёт пользователя по выбору сборки, языка, редакций, формата образа, проверке готовности и запуску существующего PowerShell build pipeline.
+## Скачать
 
-## Интерфейс
+| Версия | Один файл | С PowerShell и документацией |
+| --- | --- | --- |
+| [Стабильная 1.0.0](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.0.0) | [EXE](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.0.0/windows-iso-builder-v1.0.0.exe) | [ZIP](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.0.0/windows-iso-builder-v1.0.0.zip) |
+| [Релиз-кандидат 1.1.0-rc.1](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.1) | [EXE](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.1/windows-iso-builder-v1.1.0-rc.1.exe) | [ZIP](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.1/windows-iso-builder-v1.1.0-rc.1.zip) |
 
-Актуальный интерфейс `v1.0.0` после финальных исправлений перед публикацией.
+Для обычной работы выберите стабильную версию. На скриншотах показан **релиз-кандидат 1.1.0-rc.1** с обновлёнными темами и навигацией.
 
-### Сборка
-
-![Windows ISO Builder — сборка в тёмной теме](docs/assets/screenshots/build-dark-current.jpg)
-
-### Каталог Windows
-
-![Windows ISO Builder — каталог Windows в тёмной теме](docs/assets/screenshots/catalog-dark-current.jpg)
-
-На скриншоте каталога показано исправленное отображение результатов поиска в Dark theme.
-
-## Статус проекта
-
-Текущая стабильная версия — **`1.0.0`**.
-
-- ApplicationVersion: `1.0.0`;
-- GUI Version/FileVersion: `1.0.0` / `1.0.0.0`;
-- PowerShell ModuleVersion: `0.3.0`;
-- Backend Contract SchemaVersion: `1`;
-- BuildPlan SchemaVersion: `1`.
-
-`v1.0.0` — первый стабильный релиз. Он фиксирует реализованные GUI, Network/Proxy, feedback/update, diagnostics, packaging и validation возможности и подтверждён реальными E2E-сборками Windows 11.
-
-## Возможности
-
-- Windows 11 / Windows 10 через динамический каталог UUP dump без зашитых build numbers;
-- рекомендуемая сборка и полный Catalog;
-- dynamic languages/editions, multi-edition;
-- WIM/ESD и существующие converter options;
-- интеграция обновлений и Cleanup доступны как opt-in и по умолчанию выключены для более быстрой обычной сборки;
-- structured preflight до UAC;
-- progress, logs, cancellation, SHA-256 и result actions;
-- WPF GUI + сохранённые TUI/CLI;
-- RU/EN с English fallback;
-- System/Light/Dark theme;
-- единая Network Policy: System / Direct / Custom;
-- Custom HTTP и SOCKS5 proxy для UUP API, online preflight, conversion package, generated downloader/aria2 и GitHub update checks;
-- Windows DPAPI CurrentUser для сохранённого proxy password;
-- fail-closed Custom mode без silent Direct fallback;
-- sanitized diagnostics bundle;
-- GitHub Issue Forms и in-app feedback;
-- Stable/Prerelease update check через официальный GitHub Releases;
-- два release-формата: standalone EXE и полный portable ZIP.
-
-## Что скачать
-
-- **`windows-iso-builder-v1.0.0.exe`** — основной вариант для обычного пользователя: один запускаемый файл, содержащий проверенный portable payload.
-- **`windows-iso-builder-v1.0.0.zip`** — полный portable package с GUI, PowerShell CLI/backend и документацией.
-
-В ZIP GUI публикуется как один self-contained `WindowsISOBuilder.exe`: рядом с ним нет набора framework/runtime DLL. Отдельная установка .NET Runtime для release-версии не требуется.
+Оба варианта работают на Windows 10 и 11 x64. Устанавливать .NET отдельно не нужно. Для загрузки файлов потребуется доступ к UUP dump и серверам Microsoft.
 
 ## Быстрый старт
 
-1. Скачайте `windows-iso-builder-v1.0.0.exe` из [Releases](https://github.com/Regstar2/windows-iso-builder/releases) либо ZIP, если нужен CLI/portable package.
-2. Для EXE — запустите файл. Для ZIP — распакуйте архив полностью и запустите `WindowsISOBuilder.exe`.
-3. При необходимости настройте `Настройки -> Сеть`: System, Direct либо Custom HTTP/SOCKS5.
-4. Выберите Windows 11/10 и рекомендуемую сборку либо откройте Catalog.
-5. Выберите язык, редакции, ESD/WIM и каталог результата.
-6. Запустите проверку готовности.
-7. Нажмите «Создать ISO» и подтвердите UAC, когда backend запросит повышение прав.
-8. После завершения откройте ISO или скопируйте SHA-256.
+1. Запустите EXE. Если выбрали ZIP, распакуйте весь архив и откройте `WindowsISOBuilder.exe`.
+2. На вкладке **Сборка** выберите версию Windows и архитектуру. Нажмите **Получить рекомендуемую** или выберите конкретную сборку в каталоге.
+3. Укажите язык, одну или несколько редакций, формат WIM или ESD и папку для ISO.
+4. Нажмите **Проверить готовность**. Если места на диске недостаточно или загрузка недоступна, устраните причину и повторите проверку.
+5. Нажмите **Создать ISO** и подтвердите запрос Windows на повышение прав. После завершения можно открыть образ или скопировать его SHA-256.
 
-## Требования
+## Каталог Windows
 
-- Windows 10/11 x64;
-- доступ к UUP dump и Microsoft CDN;
-- достаточно места на диске для UUP cache, work directory и ISO;
-- UAC для привилегированной стадии сборки;
-- .NET Runtime не требуется для release EXE/ZIP;
-- .NET 10 SDK нужен только для сборки из исходников.
+Список сборок загружается из UUP dump. Сузьте поиск по архитектуре и при необходимости включите предварительные сборки.
+
+![Каталог Windows с фильтрами поиска](docs/assets/screenshots/catalog-dark-current.jpg)
+
+## Параметры образа
+
+В один ISO можно включить несколько редакций Windows. Интеграция обновлений и очистка образа по умолчанию выключены. Эти операции увеличивают время сборки.
+
+## Помощь в приложении
+
+![Раздел помощи в светлой теме с инструкциями по сборке и устранению ошибок](docs/assets/screenshots/help-light-current.jpg)
 
 ## Сеть и proxy
 
