@@ -16,7 +16,7 @@ Describe 'v0.3.2 GUI shell navigation' {
 
     It 'moves app identity into the sidebar and removes the internal top header row' {
         $script:mainXaml | Should -Match '<ColumnDefinition Width="190"/>'
-        $script:mainXaml | Should -Match '<TextBlock Text="\{services:Loc AppTitle\}" FontSize="18"'
+        $script:mainXaml | Should -Match '<TextBlock Text="\{services:Loc AppTitle\}" FontSize="20"'
         $script:mainXaml | Should -Not -Match '<RowDefinition Height="52"/>'
     }
 
@@ -45,7 +45,7 @@ Describe 'v0.3.2 GUI shell navigation' {
         $script:mainXaml | Should -Match 'Background="\{DynamicResource WibPageBackgroundBrush\}"'
     }
 
-    It 'keeps all button surfaces dark and readable in dark mode' {
+    It 'pairs Regstar primary actions with contrasting text in both themes' {
         foreach ($resource in @('WibControlBrush','WibControlHoverBrush','WibControlPressedBrush','WibDisabledControlBrush','WibDisabledTextBrush','WibPrimaryButtonBrush','WibPrimaryButtonTextBrush')) {
             $script:stylesXaml | Should -Match ('x:Key="{0}"' -f $resource)
             $script:themeService | Should -Match ('resources\["{0}"\]' -f $resource)
@@ -55,8 +55,8 @@ Describe 'v0.3.2 GUI shell navigation' {
         $script:stylesXaml | Should -Match 'TargetName="ButtonSurface" Property="Background" Value="\{DynamicResource WibDisabledControlBrush\}"'
         $script:stylesXaml | Should -Match '<Setter Property="Background" Value="\{DynamicResource WibPrimaryButtonBrush\}"/>'
         $script:stylesXaml | Should -Match '<Setter Property="Foreground" Value="\{DynamicResource WibPrimaryButtonTextBrush\}"/>'
-        $script:themeService | Should -Match 'resources\["WibPrimaryButtonBrush"\] = dark'
-        $script:themeService | Should -Match 'Brush\(0x34, 0x34, 0x34\)'
+        $script:themeService | Should -Match 'resources\["WibPrimaryButtonBrush"\] = Brush\(dark \? 0x45BDB5 : 0x247E78\)'
+        $script:themeService | Should -Match 'WibPrimaryButtonTextBrush"\] = Brush\(dark \? 0x0D0D0D : 0xFFFFFF\)'
     }
 
     It 'keeps ComboBox fields and dropdown items on theme-owned surfaces' {
