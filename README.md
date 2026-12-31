@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/icon.png" width="128" alt="Windows ISO Builder">
+
 # Windows ISO Builder
 
 Соберите ISO Windows 10 или 11 из файлов UUP. Выберите сборку, язык и редакции в приложении или используйте PowerShell.
@@ -8,7 +10,7 @@
 
 [🌐 Страница проекта](https://regstar2.github.io/projects/windows-iso-builder/ru/) · [English website](https://regstar2.github.io/projects/windows-iso-builder/)
 
-[![Version](https://img.shields.io/badge/PREVIEW-1.1.0--rc.1-247E78?style=for-the-badge)](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.1)
+[![Version](https://img.shields.io/badge/PREVIEW-1.1.0--rc.2-247E78?style=for-the-badge)](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.2)
 [![Windows](https://img.shields.io/badge/WINDOWS-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](REQUIREMENTS.md)
 [![Architecture](https://img.shields.io/badge/ARCH-X64-7C3AED?style=for-the-badge)](REQUIREMENTS.md)
 [![License](https://img.shields.io/badge/LICENSE-MIT-f97316?style=for-the-badge)](LICENSE)
@@ -24,9 +26,9 @@
 | Версия | Один файл | С PowerShell и документацией |
 | --- | --- | --- |
 | [Стабильная 1.0.0](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.0.0) | [EXE](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.0.0/windows-iso-builder-v1.0.0.exe) | [ZIP](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.0.0/windows-iso-builder-v1.0.0.zip) |
-| [Релиз-кандидат 1.1.0-rc.1](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.1) | [EXE](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.1/windows-iso-builder-v1.1.0-rc.1.exe) | [ZIP](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.1/windows-iso-builder-v1.1.0-rc.1.zip) |
+| [Релиз-кандидат 1.1.0-rc.2](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.2) | [EXE](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.2/windows-iso-builder-v1.1.0-rc.2.exe) | [ZIP](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.2/windows-iso-builder-v1.1.0-rc.2.zip) |
 
-Для обычной работы выберите стабильную версию. На скриншотах показан **релиз-кандидат 1.1.0-rc.1** с обновлёнными темами и навигацией.
+Для обычной работы выберите стабильную версию. На скриншотах показан **релиз-кандидат 1.1.0-rc.2** с обновлёнными темами и навигацией.
 
 Оба варианта работают на Windows 10 и 11 x64. Устанавливать .NET отдельно не нужно. Для загрузки файлов потребуется доступ к UUP dump и серверам Microsoft.
 

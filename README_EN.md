@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/icon.png" width="128" alt="Windows ISO Builder">
+
 # Windows ISO Builder
 
 Build a Windows 10 or 11 ISO from UUP files. Choose a build, language and editions in the desktop app or use PowerShell.
@@ -8,7 +10,7 @@ Build a Windows 10 or 11 ISO from UUP files. Choose a build, language and editio
 
 [🌐 Project website](https://regstar2.github.io/projects/windows-iso-builder/) · [Русская версия сайта](https://regstar2.github.io/projects/windows-iso-builder/ru/)
 
-[![Version](https://img.shields.io/badge/PREVIEW-1.1.0--rc.1-247E78?style=for-the-badge)](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.1)
+[![Version](https://img.shields.io/badge/PREVIEW-1.1.0--rc.2-247E78?style=for-the-badge)](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.2)
 [![Windows](https://img.shields.io/badge/WINDOWS-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](REQUIREMENTS.md)
 [![Architecture](https://img.shields.io/badge/ARCH-X64-7C3AED?style=for-the-badge)](REQUIREMENTS.md)
 [![License](https://img.shields.io/badge/LICENSE-MIT-f97316?style=for-the-badge)](LICENSE)
@@ -24,9 +26,9 @@ Build a Windows 10 or 11 ISO from UUP files. Choose a build, language and editio
 | Version | Single file | With PowerShell and documentation |
 | --- | --- | --- |
 | [Stable 1.0.0](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.0.0) | [EXE](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.0.0/windows-iso-builder-v1.0.0.exe) | [ZIP](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.0.0/windows-iso-builder-v1.0.0.zip) |
-| [Release candidate 1.1.0-rc.1](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.1) | [EXE](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.1/windows-iso-builder-v1.1.0-rc.1.exe) | [ZIP](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.1/windows-iso-builder-v1.1.0-rc.1.zip) |
+| [Release candidate 1.1.0-rc.2](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.2) | [EXE](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.2/windows-iso-builder-v1.1.0-rc.2.exe) | [ZIP](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.2/windows-iso-builder-v1.1.0-rc.2.zip) |
 
-Choose the stable release for everyday use. The screenshots show **1.1.0-rc.1** with updated themes and navigation.
+Choose the stable release for everyday use. The screenshots show **1.1.0-rc.2** with updated themes and navigation.
 
 Both packages run on Windows 10 and 11 x64 and include the .NET runtime. Downloads require access to UUP dump and Microsoft servers.
 

@@ -9,7 +9,7 @@
     <RootNamespace>WindowsISOBuilder.Gui</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\WindowsISOBuilder.ico</ApplicationIcon>
-    <Version>1.1.0-rc.1</Version>
+    <Version>1.1.0-rc.2</Version>
     <FileVersion>1.1.0.1</FileVersion>
     <AssemblyVersion>1.1.0.1</AssemblyVersion>
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
