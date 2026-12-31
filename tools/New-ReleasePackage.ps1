@@ -87,6 +87,18 @@ try {
     if ($smokeProcess.ExitCode -ne 0) { throw ('Packaged GUI backend smoke failed with exit code {0}.' -f $smokeProcess.ExitCode) }
 
     Remove-Item -LiteralPath $archivePath,$archiveHashPath,$standalonePath,$standaloneHashPath -Force -ErrorAction SilentlyContinue
+    # Wait for transient locks on the freshly published GUI before archiving.
+    $guiFile = Join-Path $packageRoot 'WindowsISOBuilder.exe'
+    for ($attempt = 1; $attempt -le 10; $attempt++) {
+        try {
+            [IO.File]::Open($guiFile, 'Open', 'Read', 'None').Dispose()
+            break
+        }
+        catch [IO.IOException] {
+            if ($attempt -eq 10) { throw }
+            Start-Sleep -Seconds 2
+        }
+    }
     Compress-Archive -LiteralPath $packageRoot -DestinationPath $archivePath -CompressionLevel Optimal
     $archiveHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $archivePath).Hash
     [IO.File]::WriteAllText($archiveHashPath, "$archiveHash  $archiveName`r`n", $utf8NoBom)
