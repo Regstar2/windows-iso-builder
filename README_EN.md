@@ -1,14 +1,16 @@
 <div align="center">
 
+<img src="docs/assets/icon.png" width="128" alt="Windows ISO Builder">
+
 # Windows ISO Builder
 
-A GUI and PowerShell UUP dump client for searching, downloading, and building Windows ISO images without manually handling UUIDs, SKUs, or `ConvertConfig.ini`.
+Build a Windows 10 or 11 ISO from UUP files. Choose a build, language and editions in the desktop app or use PowerShell.
 
 [Русский](README.md) · **English**
 
 [🌐 Project website](https://regstar2.github.io/projects/windows-iso-builder/) · [Русская версия сайта](https://regstar2.github.io/projects/windows-iso-builder/ru/)
 
-[![Version](https://img.shields.io/badge/VERSION-1.0.0-1f6feb?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/PREVIEW-1.1.0--rc.2-247E78?style=for-the-badge)](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.2)
 [![Windows](https://img.shields.io/badge/WINDOWS-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](REQUIREMENTS.md)
 [![Architecture](https://img.shields.io/badge/ARCH-X64-7C3AED?style=for-the-badge)](REQUIREMENTS.md)
 [![License](https://img.shields.io/badge/LICENSE-MIT-f97316?style=for-the-badge)](LICENSE)
@@ -17,83 +19,40 @@ A GUI and PowerShell UUP dump client for searching, downloading, and building Wi
 
 </div>
 
-## About
+![Windows 11 build screen in dark mode with edition, image format and output folder controls](docs/assets/screenshots/build-dark-en.jpg)
 
-Windows ISO Builder helps build current Windows 10/11 ISO images through the dynamic UUP dump catalog. The GUI guides users through build selection, language, editions, image format, readiness checks, and the existing PowerShell build pipeline.
+## Download
 
-## Interface
+| Version | Single file | With PowerShell and documentation |
+| --- | --- | --- |
+| [Stable 1.0.0](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.0.0) | [EXE](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.0.0/windows-iso-builder-v1.0.0.exe) | [ZIP](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.0.0/windows-iso-builder-v1.0.0.zip) |
+| [Release candidate 1.1.0-rc.2](https://github.com/Regstar2/windows-iso-builder/releases/tag/v1.1.0-rc.2) | [EXE](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.2/windows-iso-builder-v1.1.0-rc.2.exe) | [ZIP](https://github.com/Regstar2/windows-iso-builder/releases/download/v1.1.0-rc.2/windows-iso-builder-v1.1.0-rc.2.zip) |
 
-Current `v1.0.0` interface after the final pre-publication fixes.
+Choose the stable release for everyday use. The screenshots show **1.1.0-rc.2** with updated themes and navigation.
 
-### Build
-
-![Windows ISO Builder — Build page in Dark theme](docs/assets/screenshots/build-dark-current.jpg)
-
-### Windows Catalog
-
-![Windows ISO Builder — Catalog in Dark theme](docs/assets/screenshots/catalog-dark-current.jpg)
-
-The Catalog screenshot shows the corrected Dark theme rendering for search-result rows.
-
-## Project status
-
-Current stable version: **`1.0.0`**.
-
-- ApplicationVersion: `1.0.0`;
-- GUI Version/FileVersion: `1.0.0` / `1.0.0.0`;
-- PowerShell ModuleVersion: `0.3.0`;
-- Backend Contract SchemaVersion: `1`;
-- BuildPlan SchemaVersion: `1`.
-
-`v1.0.0` is the first stable release. It finalizes the implemented GUI, Network/Proxy, feedback/update, diagnostics, packaging, and validation capabilities and is backed by real Windows 11 E2E builds.
-
-## Features
-
-- Windows 11 / Windows 10 through a dynamic UUP dump catalog without hardcoded build numbers;
-- recommended build and full Catalog;
-- dynamic languages/editions and multi-edition selection;
-- WIM/ESD and existing converter options;
-- update integration and Cleanup are available as explicit opt-in options and are disabled by default for a faster normal build;
-- structured preflight before UAC;
-- progress, logs, cancellation, SHA-256 and result actions;
-- WPF GUI with preserved TUI/CLI;
-- RU/EN localization with English fallback;
-- System/Light/Dark theme;
-- one global Network Policy: System / Direct / Custom;
-- Custom HTTP and SOCKS5 proxy support for UUP API, online preflight, conversion package acquisition, generated downloader/aria2, and GitHub update checks;
-- Windows DPAPI CurrentUser protection for saved proxy passwords;
-- fail-closed Custom mode with no silent Direct fallback;
-- sanitized diagnostics bundle;
-- GitHub Issue Forms and in-app feedback;
-- Stable/Prerelease update checking through official GitHub Releases;
-- two release formats: standalone EXE and full portable ZIP.
-
-## What to download
-
-- **`windows-iso-builder-v1.0.0.exe`** — the primary option for normal GUI use: one executable containing the validated portable payload.
-- **`windows-iso-builder-v1.0.0.zip`** — the complete portable package with GUI, PowerShell CLI/backend, module, and documentation.
-
-Inside the ZIP, the GUI is published as one self-contained `WindowsISOBuilder.exe`; framework/runtime DLLs are not scattered next to it. The release does not require a separate .NET Runtime installation.
+Both packages run on Windows 10 and 11 x64 and include the .NET runtime. Downloads require access to UUP dump and Microsoft servers.
 
 ## Quick start
 
-1. Download `windows-iso-builder-v1.0.0.exe` from [Releases](https://github.com/Regstar2/windows-iso-builder/releases), or download the ZIP if you need the CLI or the complete portable package.
-2. For the EXE, launch it directly. For the ZIP, fully extract it and run `WindowsISOBuilder.exe`.
-3. If required, configure `Settings -> Network`: System, Direct, or Custom HTTP/SOCKS5.
-4. Choose Windows 11/10 and the recommended build, or open Catalog.
-5. Choose language, editions, ESD/WIM, and output directory.
-6. Run readiness checks.
-7. Choose Create ISO and approve UAC when the backend requests elevation.
-8. On completion, open the ISO location or copy its SHA-256.
+1. Run the EXE, or extract the entire ZIP and open `WindowsISOBuilder.exe`.
+2. On **Build**, select a Windows version and architecture. Request the recommended build or choose one from the catalog.
+3. Choose a language, one or more editions, WIM or ESD and an output folder.
+4. Run the readiness check. Resolve any disk space or download issues and check again.
+5. Start the build and approve the Windows elevation prompt. When the build finishes, open the ISO or copy its SHA-256.
 
-## Requirements
+## Windows catalog
 
-- Windows 10/11 x64;
-- access to UUP dump and Microsoft CDN;
-- enough disk space for UUP cache, work directory, and the ISO;
-- UAC for the privileged build stage;
-- no .NET Runtime installation for the release EXE/ZIP;
-- .NET 10 SDK only when building from source.
+The catalog loads builds from UUP dump. Filter by architecture and include preview builds if needed.
+
+![Windows catalog with search filters](docs/assets/screenshots/catalog-dark-en.jpg)
+
+## Image options
+
+You can include several Windows editions in one ISO. Update integration and image cleanup are optional and disabled by default because they add build time.
+
+## In-app help
+
+![Light theme showing build instructions and troubleshooting tips](docs/assets/screenshots/help-light-en.jpg)
 
 ## Network and proxy
 

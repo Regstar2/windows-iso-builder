@@ -9,7 +9,7 @@ Describe 'GUI clipping regressions' {
     }
 
     It 'uses the footer for compact build status instead of settings controls' {
-        $script:mainXaml | Should -Match '<RowDefinition Height="38"/>'
+        $script:mainXaml | Should -Match '<RowDefinition Height="40"/>'
         $script:mainXaml | Should -Match 'Text="\{Binding Status, Mode=OneWay\}"'
         $script:mainXaml | Should -Not -Match 'x:Name="UiLanguageCombo"'
         $script:mainXaml | Should -Not -Match 'FooterDiagnostics'

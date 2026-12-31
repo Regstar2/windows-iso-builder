@@ -87,7 +87,9 @@ try {
     if ($smokeProcess.ExitCode -ne 0) { throw ('Packaged GUI backend smoke failed with exit code {0}.' -f $smokeProcess.ExitCode) }
 
     Remove-Item -LiteralPath $archivePath,$archiveHashPath,$standalonePath,$standaloneHashPath -Force -ErrorAction SilentlyContinue
-    Compress-Archive -LiteralPath $packageRoot -DestinationPath $archivePath -CompressionLevel Optimal
+    # ZipFile reads with shared access, unlike the exclusive PS 5.1 archive helper.
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::CreateFromDirectory($packageRoot, $archivePath, [IO.Compression.CompressionLevel]::Optimal, $true)
     $archiveHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $archivePath).Hash
     [IO.File]::WriteAllText($archiveHashPath, "$archiveHash  $archiveName`r`n", $utf8NoBom)
 
